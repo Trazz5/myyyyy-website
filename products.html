@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackSprint - Products</title>
+  <link rel="stylesheet" href="styles.css">
+
+
+
+<style>
+    /* Menu Title */
+    .menu h2 {
+      margin: 2rem 0;
+      text-align: center;
+      font-size: 3rem;
+      color: #e74c3c;
+    }
+    /* Force exactly 4 cards per row with fixed card width */
+    .menu .container {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 400px) !important; /* fixed 3 cards per row */ /* fixed 600px columns */
+      justify-content: center; /* center grid */
+      gap: 3rem !important;
+      padding: 2rem 3rem;
+    }
+    /* Card styling */
+    .menu .item {
+      width: 400px; /* reduced width */ /* fixed width */
+      background: #fff;
+      border: 2px solid #e74c3c;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      grid-column: span 1;
+    }
+    .menu .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    /* Image at top */
+    .menu .item img {
+      width: 100%;
+      height: 250px; /* adjusted image height */ /* taller image */
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    /* Content area */
+    .menu .item h3 {
+      margin: 0.5rem 0;
+      font-size: 1.6rem;
+      color: #2c3e50;
+      text-align: center;
+    }
+    .menu .item p {
+      margin: 0 1rem 1rem;
+      font-size: 1.2rem;
+      color: #555;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* Filter Dropdown Styling */
+    #filter-select {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: 2px solid #e74c3c;
+      border-radius: 8px;
+      background-color: #fff;
+      color: #2c3e50;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    #filter-select:hover {
+      background-color: #fceae9;
+      border-color: #c0392b;
+    }
+    #filter-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-logo">
+      <img src="SnackSpirit.png" alt="SnackSprint Logo" class="logo">
+    </div>
+     <h1>Our Menu</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+    <section class="menu">
+    <h2>Our Delicious Offerings</h2>
+    <div style="text-align: center; margin-bottom: 20px;">
+  <label for="filter-select" style="font-size: 1.2rem; margin-right: 10px;">Filter by Category:</label>
+  <select id="filter-select" style="padding: 8px 12px; font-size: 1rem; border-radius: 4px;">
+    <option value="all">All Items</option>
+    <option value="burger">Burgers</option>
+    <option value="wrap">Wraps</option>
+    <option value="fries">Fries</option>
+    <option value="drink">Drinks</option>
+    <option value="dessert">Desserts</option>
+  </select>
+</div>
+    <div class="container">
+      <div class="item burger"> <!-- added class -->
+        <img src="https://thumbs.dreamstime.com/b/juicy-cheeseburger-lettuce-tomato-onion-pickles-sits-wooden-board-side-fries-melted-cheese-french-332749942.jpg" alt="Spirit Burger">
+        <h3>Spirit Burger</h3>
+        <p>Juicy beef patty, cheddar, lettuce, tomato, and Spirit sauce. <br></br> <strong>$26.49</strong></p>
+     <button class="order-btn">Order Now</button>
+    </div>
+      <div class="item burger">
+        <img src="https://png.pngtree.com/thumb_back/fw800/background/20250614/pngtree-a-towering-sesame-seed-burger-stacked-with-layers-of-beef-patties-image_17428532.jpg" alt="Double Spirit Burger">
+        <h3>Double Spirit Burger</h3>
+        <p>Two beef patties, double cheese, crispy onions, Spirit signature. <br></br> <strong>$28.99</strong></p>
+      <button class="order-btn">Order Now</button>
+    </div>
+      <div class="item burger">
+        <img src="https://media.istockphoto.com/id/521207406/photo/southern-country-fried-chicken-sandwich.jpg?s=612x612&w=0&k=20&c=XfttLSxEO2YAjop4Gy0CIb1L5N_OK1tTKxmkiPr3QD8=" alt="Crispy Chicken Sandwich">
+        <h3>Crispy Chicken Sandwich</h3>
+        <p>Buttery brioche bun, crispy chicken breast, grilled cheese coleslaw, zesty mayo. <br></br> <strong>$25.99</strong></p>
+    <button class="order-btn">Order Now</button>  
+    </div>
+      <div class="item wrap">
+        <img src="https://recipesfiber.com/wp-content/uploads/2025/04/chipotle-ranch-grilled-chicken-burrito.webp" alt="Spicy Spirit Wrap">
+        <h3>Spicy Spirit Wrap</h3>
+        <p>Grilled chicken, jalapeños, pepper jack cheese. <br></br> <strong>$36.29</strong></p>
+    <button class="order-btn">Order Now</button>  
+    </div>
+      <div class="item wrap">
+        <img src="https://innovationrecipes.com/wp-content/uploads/2024/10/Roasted-Vegetable-and-Hummus-Wrap.webp" alt="Veggie Delight Wrap">
+        <h3>Veggie Delight Wrap</h3>
+        <p>Roasted veggies, hummus, spinach, feta, balsamic glaze. <br></br> <strong>$25.49</strong></p>
+    <button class="order-btn">Order Now</button>  
+    </div>
+      <div class="item fries">
+        <img src="https://thumbs.dreamstime.com/b/delicious-cheesy-bacon-loaded-fries-served-basket-topped-melted-cheese-crispy-bacon-green-onions-delicious-cheesy-380447868.jpg" alt="Loaded Spirit Fries">
+        <h3>Loaded Spirit Fries</h3>
+        <p>Golden fries topped with cheese sauce, bacon bits, green onions. <br></br> <strong>$24.99</strong></p>
+    <button class="order-btn">Order Now</button>  
+    </div>
+      <div class="item drink">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCuPRCX2OSj83STXTKNjoEansXLadKDTbUGg&s" alt="Classic Cola">
+  <h3>Classic Cola</h3>
+  <p>Chilled, refreshing cola with a crisp fizz. <br><strong>$7.49</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+<div class="item drink">
+  <img src="https://fabeveryday.com/wp-content/uploads/2023/01/Sunrise-Mocktail-Recipe-3.jpg" alt="Orange Sunrise">
+  <h3>Orange Sunrise</h3>
+  <p>Freshly squeezed orange juice with a hint of grenadine. <br><strong>$4.29</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+<div class="item drink">
+  <img src="https://frostingandfettuccine.com/wp-content/uploads/2022/12/Caramel-Iced-Coffee-6.jpg" alt="Iced Coffee">
+  <h3>Iced Coffee</h3>
+  <p>Rich brewed coffee over ice for that perfect pick-me-up. <br><strong>$9.99</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+<div class="item dessert">
+  <img src="https://www.melskitchencafe.com/wp-content/uploads/2021/07/strawberry-frozen-yogurt5.jpg" alt="Strawberry Smoothie">
+  <h3>Strawberry Smoothie</h3>
+  <p>Blended strawberries with yogurt for a creamy delight. <br><strong>$15.49</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+
+<div class="item drink">
+  <img src="https://img-global.cpcdn.com/steps/2a49e119155eef94/640x640sq80/photo.webp" alt="Mint Lime Cooler">
+  <h3>Mint Lime Cooler</h3>
+  <p>Refreshing lime soda infused with mint leaves. <br><strong>$8.99</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+<div class="item dessert">
+  <img src="https://img.freepik.com/premium-photo/chocolate-milk-shake-splash-glass_758367-57866.jpg?w=360" alt="Choco Lava Shake">
+  <h3>Choco Lava Shake</h3>
+  <p>Chocolate shake with molten fudge center. <br><strong>$10.99</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+<div class="item">
+  <img src="https://www.onionringsandthings.com/wp-content/uploads/2018/07/homemade-mozzarella-sticks-with-marinara-sauce-8.jpg" alt="Spirit Mozza Sticks">
+  <h3>Spirit Mozza Sticks</h3>
+  <p>Breaded mozzarella sticks with marinara dip. <br></br> <strong>$17.99</strong></p>
+<button class="order-btn">Order Now</button>  
+</div>
+<div class="item burger">
+  <img src="https://sundaysuppermovement.com/wp-content/uploads/2024/05/pulled-pork-sandwich-featured.jpg" alt="BBQ Pulled Pork Sandwich">
+  <h3>BBQ Pulled Pork Sandwich</h3>
+  <p>Slow-cooked pork, BBQ sauce, coleslaw on a toasted bun. <br></br> <strong>$26.49</strong></p>
+<button class="order-btn">Order Now</button>  
+</div>
+<div class="item fries">
+  <img src="https://tastesbetterfromscratch.com/wp-content/uploads/2022/03/Fish-and-Chips-Web-8.jpg" alt="Fish & Chips">
+  <h3>Fish & Chips</h3>
+  <p>Beer-battered fish fillet with fries and tartar sauce. <br></br> <strong>$27.49</strong></p>
+<button class="order-btn">Order Now</button>  
+</div>
+<div class="item">
+  <img src="https://images.pexels.com/photos/33068077/pexels-photo-33068077/free-photo-of-crispy-fried-chicken-tenders-with-dipping-sauces.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Spirit Chicken Tenders">
+  <h3>Spirit Chicken Tenders</h3>
+  <p>Crispy chicken strips served with your choice of dipping sauces. <br></br> <strong>$15.99</strong></p>
+<button class="order-btn">Order Now</button>  
+</div>
+<div class="item burger">
+  <img src="https://png.pngtree.com/background/20250602/original/pngtree-veggie-burger-with-plant-based-patty-lettuce-tomato-and-vegan-mayo-picture-image_16606082.jpg" alt="Veggie Burger">
+  <h3>Veggie Burger</h3>
+  <p>Plant-based patty, lettuce, tomato, vegan mayo. <br></br> <strong>$26.79</strong></p>
+<button class="order-btn">Order Now</button>  
+</div>
+<div class="item dessert">
+  <img src="https://www.cookingclassy.com/wp-content/uploads/2020/04/cream-cheese-frosting-11.jpg" alt="Red Velvet Cake">
+  <h3>Red Velvet Cake</h3>
+  <p>Moist red velvet layers with creamy cream cheese frosting. <br><strong>$5.99</strong></p>
+  <button class="order-btn">Order Now</button>
+</div>
+<div class="item drink">
+  <img src="https://media.istockphoto.com/id/2152686730/photo/selective-focus-of-mango-mojito-with-a-grey-background.jpg?s=612x612&w=0&k=20&c=6PEKozTroGzaBO6fD8SKZhZMYjE1RQkRgSyGk1B3h6s=" alt="Mango Chill Fizz">
+  <h3>Mango Chill Fizz</h3>
+  <p>Refreshing mango soda with a fizz twist. <br></br> <strong>$22.99</strong></p>
+<button class="order-btn">Order Now</button>  
+</div>
+<div class="item dessert">
+  <img src="https://png.pngtree.com/background/20250610/original/pngtree-soft-serve-ice-cream-cone-swirled-to-perfection-picture-image_16644465.jpg" alt="Classic Soft Serve">
+  <h3>Classic Soft Serve</h3>
+  <p>Swirled vanilla soft serve in a crisp cone. <br></br> <strong>$22.49</strong></p>
+<button class="order-btn">Order Now</button> 
+</div>
+<div class="item dessert">
+    <img src="https://www.foodlovinfamily.com/wp-content/uploads/2023/01/brownie-sundae-1024x1024.jpg" alt="Chocolate Brownie Sundae">
+    <h3>Chocolate Brownie Sundae</h3>
+    <p>Warm fudgy brownie topped with vanilla ice cream, chocolate sauce, chocolate sprinkles and cherry on top. <br></br> <strong>$24.49</strong></p>
+    <button class="order-btn">Order Now</button>
+</div>
+
+</div>
+</section>
+
+
+    </div>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2025 SnackSprint. All rights reserved.</p>
+</footer>
+
+
+
+<!-- Order Modal -->
+<div id="order-modal" class="modal">
+  <div class="modal-content">
+    <span id="order-close" class="modal-close">&times;</span>
+    <h2>Order: <span id="modal-item-name"></span></h2>
+    <form id="order-form">
+      <input type="hidden" name="item" id="order-item" value="">
+
+      <label for="customerName">Name:</label>
+      <input type="text" id="customerName" name="customerName" required>
+
+      <label for="address">Address:</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+      <button type="submit" class="order-btn">Submit Order</button>
+    </form>
+    <div id="order-feedback"></div>
+  </div>
+</div>
+
+<!-- Modal & Form JS -->
+<script>
+// Grab elements
+const modal      = document.getElementById('order-modal');
+const closeBtn   = document.getElementById('order-close');
+const form       = document.getElementById('order-form');
+const itemNameEl = document.getElementById('modal-item-name');
+const itemInput  = document.getElementById('order-item');
+const feedback   = document.getElementById('order-feedback');
+
+// Open modal on any Order Now click
+document.querySelectorAll('.order-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const itemName = btn.closest('.item').querySelector('h3').innerText;
+    itemNameEl.innerText = itemName;
+    itemInput.value = itemName;
+    feedback.textContent = '';
+    modal.style.display = 'flex';
+  });
+});
+
+// Close modal
+closeBtn.addEventListener('click', () => modal.style.display = 'none');
+window.addEventListener('click', e => {
+  if (e.target === modal) modal.style.display = 'none';
+});
+
+// Handle form submission purely on front end
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  // You could read values here via FormData if needed
+  feedback.style.color = 'green';
+  feedback.textContent = '✅ Thanks for your order! We will be in touch soon.';
+  form.reset();
+  // Optionally auto‐close after a delay:
+  setTimeout(() => modal.style.display = 'none', 2000);
+});
+</script>
+
+
+<script>
+  document.querySelectorAll(".item").forEach(item => {
+    const title = item.querySelector("h3").innerText.toLowerCase();
+
+    if (title.includes("burger") || title.includes("sandwich")) item.classList.add("burger");
+    else if (title.includes("wrap") || title.includes("burrito")) item.classList.add("wrap");
+    else if (title.includes("fries") || title.includes("mozza") || title.includes("tenders") || title.includes("chips")) item.classList.add("fries");
+    else if ((title.includes("cola") || title.includes("coffee") || title.includes("cooler") || title.includes("sunrise") || title.includes("fizz") || title.includes("shake")) && !title.includes("brownie")) item.classList.add("drink");
+    else if (title.includes("cake") || title.includes("sundae") || title.includes("serve") || title.includes("shake") || title.includes("brownie") || title.includes("smoothie")) item.classList.add("dessert");
+  });
+
+  const select = document.getElementById('filter-select');
+  select.addEventListener('change', function () {
+    const value = this.value;
+    document.querySelectorAll('.item').forEach(item => {
+      if (value === 'all') {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = item.classList.contains(value) ? 'flex' : 'none';
+      }
+    });
+  });
+</script>
+
+
+</main>
+
+</body>
+</html>

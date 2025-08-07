@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackSprint - Contact</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-logo">
+      <img src="SnackSpirit.png" alt="SnackSprint Logo" class="logo">
+    </div>
+    <h1>Contact Us</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="contact">
+    <h2>Get In Touch</h2>
+    <p>We'd love to hear from you! Reach out with any questions or feedback.</p>
+    <form id="contact-form" action="#" method="post">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+    <p>Or Email: snackspirit@gmail.com, call us at (555) 123-4567. Visit us at Frederick Street.</p>
+    <p id="contact-confirmation" style="display: none; color: green; font-weight: bold; margin-top: 10px;">
+      Thank you! Your message has been sent.
+    </p>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2025 SnackSprint. All rights reserved.</p>
+</footer>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const confirmation = document.getElementById('contact-confirmation');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    confirmation.style.display = 'block';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>

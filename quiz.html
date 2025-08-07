@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnackSprint Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+   <nav>
+    <div class="nav-logo">
+      <img src="SnackSpirit.png" alt="SnackSprint Logo" class="logo">
+    </div>
+    <h1>SnackSpirit Fast Food</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="quiz.html" class="active">Quiz</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main>
+    <section class="quiz">
+      <h2>5 Fast Facts About SnackSprint (Trivia!)</h2>
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SnackSprint. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "What year was SnackSprint founded?",
+        options: ["2005", "2010", "2015", "2022"],
+        correct: 3,
+        explanation: "SnackSprint launched in 2022 with one food truck!"
+      },
+      {
+        question: "Which item has been the all-time customer favorite?",
+        options: ["Crispy Fries", "Signature Burger", "Veggie Wrap", "Choco Lava Shake"],
+        correct: 1,
+        explanation: "The Signature Burger is the top seller every year."
+      },
+      {
+       question: "What type of packaging does SnackSprint use for its meals?",
+       options: ["Plastic containers", "Glass jars", "Eco-friendly packaging", "Aluminum foil"],
+       correct: 2,
+       explanation: "SnackSprint uses eco-friendly packaging to reduce environmental impact."
+
+      },
+      {
+        question: "What color is our mascot’s hat?",
+        options: ["Red", "Green", "Blue", "Yellow"],
+        correct: 0,
+        explanation: "It’s a red chef's hat, just like our brand!"
+      },
+      {
+        question: "How many new items do we add each month (on average)?",
+        options: ["1", "2", "3", "5"],
+        correct: 2,
+        explanation: "We typically rotate 3 new items every month."
+      }
+    ];
+
+    let currentQuestion = 0;
+    const container = document.getElementById("quiz-container");
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      container.innerHTML = `
+        <div class="quiz-question">${q.question}</div>
+        <div class="quiz-options">
+          ${q.options.map((opt, i) => `<button onclick="checkAnswer(${i})">${opt}</button>`).join("")}
+        </div>
+        <div class="quiz-feedback" id="feedback"></div>
+      `;
+    }
+
+    function checkAnswer(selected) {
+      const q = quizData[currentQuestion];
+      const feedback = document.getElementById("feedback");
+
+      if (selected === q.correct) {
+        feedback.innerHTML = `✅ Correct! ${q.explanation}`;
+        feedback.style.color = "green";
+      } else {
+        feedback.innerHTML = `❌ Oops! The correct answer is "${q.options[q.correct]}". ${q.explanation}`;
+        feedback.style.color = "red";
+      }
+
+      document.querySelectorAll(".quiz-options button").forEach(btn => {
+        btn.disabled = true;
+      });
+
+      container.innerHTML += `<button class="quiz-next" onclick="nextQuestion()">Next</button>`;
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+       container.innerHTML = ` <p>🎉 You've completed the 5 Fast Facts quiz! Thanks for playing.</p>
+                                <a href="index.html" class="quiz-home-button">🏠 Go Home</a>`;
+      }
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
+
+

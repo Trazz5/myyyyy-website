@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnackSprint - About Us</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+ <nav>
+    <div class="nav-logo">
+      <img src="SnackSpirit.png" alt="SnackSprint Logo" class="logo">
+    </div>
+    <h1>About SnackSprint</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+<section class="about">
+  <img src="https://images.stockcake.com/public/7/f/5/7f578d10-967d-466e-92e4-3b05cd851298_large/chef-leading-team-stockcake.jpg" alt="A team of Chefs cooking in the kitchen" alt="Our team in kitchen">
+
+  <h2>Our Story</h2>
+  <p>At SnackSprint, we believe in fast, friendly service without sacrificing quality. Founded in 2022 by food enthusiasts, our mission is to deliver tasty fast food to busy people on the move.</p>
+  <p>We are located at the heart of Trinidad, Frederick Street.</p>
+  <p>We're a family-owned fast food chain that puts flavor first. From juicy burgers to crispy fries, every item is made fresh with passion.</p>
+
+  <div class="mission">
+    <h3>Our Mission</h3>
+    <p>To serve high-quality, flavorful fast food that delights every customer, every time — with speed, integrity, and a smile.</p>
+  </div>
+
+  <div class="achievements">
+    <h3>Our Achievements</h3>
+    <ul>
+      <li>🏆 Voted Best Local Fast Food Chain – 2024</li>
+      <li>🥇 Over 1 million meals served in our first year</li>
+      <li>🌱 Introduced eco-friendly packaging across all locations</li>
+      <li>👨‍🍳 Partnered with top culinary schools to mentor future chefs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Contact Us</h2>
+  <p>Have a question, suggestion. We'd love to hear from you!</p>
+
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="about-contact-confirmation" style="display: none; color: green; font-weight: bold; margin-top: 10px;">
+    Thank you! Your message has been sent.
+  </p>
+</section>
+</main>
+<footer>
+  <p>&copy; 2025 SnackSprint. All rights reserved.</p>
+</footer>
+
+<script>
+  const aboutForm = document.querySelector('.contact-form');
+  const aboutConfirmation = document.getElementById('about-contact-confirmation');
+
+  if (aboutForm) {
+    aboutForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      aboutConfirmation.style.display = 'block';
+      aboutForm.reset();
+    });
+  }
+</script>
+
+
+
+
+
+</main>
+<footer>
+  <p>&copy; 2025 SnackSprint. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
+
+
+
